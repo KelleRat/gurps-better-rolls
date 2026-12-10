@@ -1,0 +1,114 @@
+<div class='acp-card'>
+  {{!-- ===== Attack (left out of a damage-only card) ===== --}}
+  {{#unless damageOnly}}
+  <header class='acp-card-title'>
+    <h3>{{title}}</h3>
+    {{#if feint}}<span class='acp-card-feint' title='{{localize "ACP.feint.cardHint"}}'><i class='fa-solid fa-masks-theater'></i> {{localize 'ACP.feint.label'}}</span>{{/if}}
+    <span class='acp-card-mode'>{{mode}}{{#if twoHanded}} <i class='fa-solid fa-hands' title='{{localize "ACP.grip.usingTwo"}}'></i>{{/if}}{{#if defensiveGrip}} <i class='fa-solid fa-shield-halved' title='{{localize "ACP.grip.defensive"}}'></i>{{/if}}</span>
+  </header>
+  {{#if target}}
+    <div class='acp-card-line'>{{localize 'ACP.card.target'}}: <span class='acp-card-target'>{{target}}</span></div>
+  {{/if}}
+  <div class='acp-card-line'>
+    {{localize 'ACP.card.result'}}: <span class='acp-card-result {{attack.result.cls}}'>{{attack.result.label}}</span>
+    {{localize 'ACP.card.by'}} <span class='acp-card-margin'>{{attack.result.margin}}</span>
+    {{#if attack.result.autoFail}}<span class='acp-card-note'>({{localize 'ACP.card.autoFail'}})</span>{{/if}}
+  </div>
+
+  {{#if effort}}
+    <div class='acp-card-line acp-card-effort'>
+      {{localize 'ACP.effort.title'}}: <span class='acp-card-target'>{{effort.names}}</span>
+      <span class='acp-chip acp-chip-fp'>-{{effort.fp}}</span>
+    </div>
+  {{/if}}
+
+  <div class='acp-card-chips'>
+    {{#each attack.chips}}
+      <span class='acp-chip {{this.cls}}'>{{this.label}} {{this.value}}</span>
+    {{/each}}
+  </div>
+
+  <div class='dice-roll acp-card-roll' data-action='expandRoll'>
+    <div class='dice-result'>
+      <div class='dice-formula'>{{attack.formula}}</div>
+      {{{attack.tooltip}}}
+      <h4 class='dice-total acp-total-{{attack.totalCls}}'>{{attack.total}}</h4>
+    </div>
+  </div>
+
+  {{!-- Critical hit or miss: rolled on the GM's RollTable for it. --}}
+  {{#if crit}}
+    <section class='acp-card-crit {{crit.cls}}'>
+      <header class='acp-card-title'>
+        <h3><i class='fa-solid {{#if crit.icon}}{{crit.icon}}{{else}}fa-star{{/if}}'></i> {{crit.title}}</h3>
+      </header>
+      <div class='dice-roll acp-card-roll' data-action='expandRoll'>
+        <div class='dice-result'>
+          <div class='dice-formula'>{{#if crit.formula}}{{crit.formula}}{{else}}3d6{{/if}}</div>
+          {{{crit.tooltip}}}
+          <h4 class='dice-total acp-total-{{#if crit.cls}}{{crit.cls}}{{else}}crit-hit{{/if}}'>{{crit.total}}</h4>
+        </div>
+      </div>
+      <div class='acp-card-crit-text'>{{{crit.text}}}</div>
+    </section>
+  {{/if}}
+
+  {{/unless}}
+
+  {{!-- Damage not rolled yet: the button rolls it and adds it to this card. --}}
+  {{#if pendingDamage}}
+    <button type='button' class='acp-roll-damage'>
+      <i class='fa-solid fa-burst'></i> {{localize 'ACP.card.rollDamage'}}
+    </button>
+  {{/if}}
+
+  {{!-- ===== Damage (only on a hit) ===== --}}
+  {{#if damage}}
+    <section class='acp-card-damage'>
+      <header class='acp-card-title'>
+        <h3>{{damageTitle}}</h3>
+        {{#if damageOnly}}<span class='acp-card-mode'>{{mode}}</span>{{/if}}
+      </header>
+      {{#if damage.location}}
+        <div class='acp-card-line'>{{localize 'ACP.card.location'}}: <span class='acp-card-target'>{{damage.location}}</span></div>
+      {{/if}}
+      {{#if damage.chips.length}}
+        <div class='acp-card-chips'>
+          {{#each damage.chips}}
+            <span class='acp-chip {{this.cls}}'>{{this.label}} {{this.value}}</span>
+          {{/each}}
+        </div>
+      {{/if}}
+
+      {{!-- The system binds drag-to-token / Apply to these classes, by index into its payload. --}}
+      <div class='damage-chat-message'>
+        {{#each damage.entries}}
+          <div class='gurps damage-message acp-card-damage-entry' title='{{localize "ACP.card.dragHint"}}'>
+            {{#if this.target}}<div class='acp-card-line'>{{this.target}}</div>{{/if}}
+            <div class='dice-roll acp-card-roll' data-action='expandRoll'>
+              <div class='dice-result'>
+                <div class='dice-formula'>{{this.formula}}</div>
+                {{{this.tooltip}}}
+                <h4 class='dice-total acp-total-damage'>
+                  {{this.total}}{{#if this.type}} <span class='acp-card-dmgtype'>{{this.type}}</span>{{/if}}
+                </h4>
+              </div>
+            </div>
+            {{#each this.explain}}<div class='acp-card-explain'>{{this}}</div>{{/each}}
+            {{#if this.isB378}}<div class='acp-card-explain'>{{localize 'GURPS.minimumDamageRule'}}</div>{{/if}}
+          </div>
+        {{/each}}
+        {{#if damage.multi}}
+          <div class='gurps damage-all-message acp-card-damage-all'>
+            <i class='fa-solid fa-layer-group'></i> {{localize 'GURPS.allDamage'}}
+          </div>
+        {{/if}}
+        {{#if damage.userTarget}}
+          <button type='button' class='apply-all acp-card-apply'>
+            <i class='fa-solid fa-heart-crack'></i> {{localize 'GURPS.applyAllToTarget' name=damage.userTarget}}
+          </button>
+        {{/if}}
+      </div>
+    </section>
+  {{/if}}
+</div>

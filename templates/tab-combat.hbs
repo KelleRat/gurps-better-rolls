@@ -1,0 +1,20 @@
+{{!-- GURPS: Better Rolls: replaces the GURPS Modern sheet "tab-combat" partial.
+     Starting point is a copy of systems/gurps/templates/actor/modern/partials/tab-combat.hbs (v0.18.27). --}}
+<div class='acp-combat'>
+  {{!-- Full-width attacks --}}
+  <div class='ms-attacks-section'>
+    {{>acp-attack-table section="melee" icon="fa-sword" title=(localize "GURPS.melee") count=meleeCount items=system.melee path="system.melee" attackType="melee" otfPrefix="M" isMelee=true editAction="edit-melee" deleteAction="delete-melee" addAction="add-melee" addLabel=(localize "GURPS.melee")}}
+
+    {{>acp-attack-table section="ranged" icon="fa-crosshairs" title=(localize "GURPS.ranged") count=rangedCount items=system.ranged path="system.ranged" attackType="ranged" otfPrefix="R" isMelee=false editAction="edit-ranged" deleteAction="delete-ranged" addAction="add-ranged" addLabel=(localize "GURPS.ranged")}}
+  </div>
+
+  {{!-- Side-by-side: Hit Locations + Encumbrance (50%/50%) --}}
+  <div class='ms-combat-bottom'>
+    <div class='ms-combat-bottom-left'>
+      {{>hitlocations-table}}
+    </div>
+    <div class='ms-combat-bottom-right'>
+      {{>encumbrance-table}}
+    </div>
+  </div>
+</div>

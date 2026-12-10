@@ -1,0 +1,742 @@
+/* GURPS: Better Rolls — styles scoped to the replaced Combat tab of the GURPS Modern sheet. */
+
+.gurps.modern-sheet .acp-combat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Condensed attack rows ---------- */
+
+.acp-combat .acp-mode-row.acp-hidden {
+  display: none;
+}
+
+/* Rows now live inside a per-weapon group, so stripe by group instead of by row. */
+.acp-combat .acp-attack-group .ms-attack-row {
+  background: var(--ms-bg-card);
+  border-bottom: 1px solid var(--ms-border-light);
+}
+.acp-combat .acp-attack-group:nth-child(odd) .ms-attack-row {
+  background: var(--ms-bg-section);
+}
+.acp-combat .acp-attack-group .ms-attack-row:hover {
+  background: var(--ms-bg-hover);
+}
+
+/* ---------- Two-hands button ---------- */
+
+.acp-combat .acp-mode-row .ms-attack-name {
+  display: flex;
+  align-items: center;
+  gap: var(--ms-space-2, 4px);
+}
+.acp-combat .acp-mode-row .ms-attack-name > .ms-use-button {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acp-combat .acp-grip-toggle,
+.acp-combat .acp-grip-fixed {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 20px;
+  border-radius: var(--ms-radius, 4px);
+  font-size: var(--ms-font-xs);
+}
+
+.acp-combat .acp-grip-toggle {
+  border: 1px solid var(--ms-border);
+  background: var(--ms-bg);
+  color: var(--ms-text-muted);
+  cursor: pointer;
+  opacity: 0.7;
+}
+.acp-combat .acp-grip-toggle:hover {
+  border-color: var(--ms-accent);
+  opacity: 1;
+}
+.acp-combat .acp-grip-toggle.active {
+  border-color: var(--ms-accent);
+  background: var(--ms-accent);
+  color: var(--ms-bg-card);
+  opacity: 1;
+}
+
+/* Weapon that can only be used two-handed: indicator, not clickable. */
+.acp-combat .acp-grip-fixed {
+  color: var(--ms-text-muted);
+  cursor: help;
+}
+
+/* The usage cell holds the menu; let it overflow the cell instead of being clipped. */
+.acp-combat .ms-attack-row .ms-attack-usage {
+  overflow: visible;
+  min-width: 0;
+}
+
+/* ---------- Mode menu ---------- */
+
+.acp-combat .acp-mode-dropdown {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.acp-combat .acp-mode-selected {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ms-space-2, 4px);
+  max-width: 100%;
+  padding: 0 var(--ms-space-3, 6px);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius, 4px);
+  background: var(--ms-bg);
+  cursor: pointer;
+}
+.acp-combat .acp-mode-selected:hover,
+.acp-combat .acp-mode-dropdown.open .acp-mode-selected {
+  border-color: var(--ms-accent);
+}
+.acp-combat .acp-mode-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.acp-combat .acp-mode-selected i {
+  font-size: var(--ms-font-xs);
+  color: var(--ms-text-muted);
+}
+
+.acp-combat .acp-mode-options {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  min-width: 100%;
+  margin-top: var(--ms-space-1, 2px);
+  background: var(--ms-bg-card);
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius, 4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  text-align: left;
+}
+.acp-combat .acp-mode-dropdown.open .acp-mode-options {
+  display: block;
+}
+.acp-combat .acp-mode-dropdown.acp-drop-up .acp-mode-options {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: var(--ms-space-1, 2px);
+}
+
+.acp-combat .acp-mode-option {
+  display: grid;
+  grid-template-columns: minmax(60px, auto) 28px auto;
+  align-items: center;
+  gap: var(--ms-space-3, 6px);
+  padding: var(--ms-space-2, 4px) var(--ms-space-4, 8px);
+  font-size: var(--ms-font-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.acp-combat .acp-mode-option:hover {
+  background: var(--ms-bg-hover);
+}
+.acp-combat .acp-opt-level {
+  text-align: center;
+  font-weight: var(--ms-weight-bold);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.acp-combat .acp-opt-damage {
+  color: var(--ms-hp);
+  font-weight: var(--ms-weight-semibold);
+}
+
+/* ---------- Attack modifier dialog ---------- */
+
+.acp-attack-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.acp-attack-dialog .acp-hidden {
+  display: none;
+}
+.acp-attack-dialog h4 {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  border: none;
+}
+
+.acp-attack-dialog .acp-dlg-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border, rgba(127, 127, 127, 0.4));
+}
+.acp-attack-dialog .acp-dlg-weapon {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+.acp-attack-dialog .acp-dlg-mode {
+  opacity: 0.8;
+}
+.acp-attack-dialog .acp-dlg-level {
+  margin-left: auto;
+}
+
+.acp-attack-dialog .acp-dlg-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.acp-attack-dialog .acp-dlg-option {
+  display: grid;
+  grid-template-columns: auto 2.5em 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.acp-attack-dialog .acp-dlg-option:hover {
+  background: rgba(127, 127, 127, 0.15);
+}
+.acp-attack-dialog .acp-dlg-option input[type='checkbox'] {
+  margin: 0;
+}
+.acp-attack-dialog .acp-dlg-mod {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.acp-attack-dialog .acp-dlg-mod.pos {
+  color: #2e8b57;
+}
+.acp-attack-dialog .acp-dlg-mod.neg {
+  color: #c0392b;
+}
+.acp-attack-dialog .acp-dlg-label em {
+  opacity: 0.7;
+}
+.acp-attack-dialog .acp-dlg-levels {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.acp-attack-dialog .acp-dlg-levels input {
+  width: 3em;
+  height: 1.6em;
+  text-align: center;
+}
+
+.acp-attack-dialog .acp-dlg-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 10px;
+}
+.acp-attack-dialog .acp-dlg-grid h4 {
+  margin: 0;
+}
+.acp-attack-dialog .acp-dlg-custom {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  gap: 6px;
+}
+
+.acp-attack-dialog .acp-dlg-bucket label,
+.acp-attack-dialog .acp-dlg-blind label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.acp-attack-dialog .acp-dlg-bucket-list {
+  margin: 2px 0 0 26px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.acp-attack-dialog .acp-dlg-hint {
+  margin-left: 26px;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.acp-attack-dialog .acp-dlg-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border, rgba(127, 127, 127, 0.4));
+  font-size: 1rem;
+}
+.acp-attack-dialog .acp-dlg-effective {
+  font-size: 1.5rem;
+}
+.acp-attack-dialog .acp-dlg-chance,
+.acp-attack-dialog .acp-dlg-max {
+  opacity: 0.7;
+}
+
+/* Damage section of the attack dialog */
+.acp-attack-dialog .acp-dlg-damage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border, rgba(127, 127, 127, 0.4));
+}
+.acp-attack-dialog .acp-dlg-damage-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+.acp-attack-dialog .acp-dlg-damage-base {
+  opacity: 0.7;
+}
+.acp-attack-dialog .acp-dlg-damage-total i {
+  opacity: 0.5;
+  font-size: 0.8rem;
+}
+.acp-attack-dialog .acp-dlg-damage-final {
+  font-size: 1.3rem;
+  color: #c0392b;
+}
+.acp-attack-dialog .acp-dlg-roll-damage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* ---------- Strike chat card ---------- */
+
+.acp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9em; /* the sizes below are relative to this (em), so the whole card scales with it */
+}
+.acp-card .dice-roll .dice-formula,
+.acp-card .dice-roll .dice-total {
+  font-size: 0.95em;
+}
+.acp-card .dice-roll .dice-total {
+  font-size: 1.35em;
+}
+.acp-card .acp-card-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  border: none;
+  margin: 0;
+}
+.acp-card .acp-card-title h3 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: bold;
+  border: none;
+}
+.acp-card .acp-card-mode {
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+.acp-card .acp-card-line {
+  font-size: 0.9em;
+}
+.acp-card .acp-card-target {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(127, 127, 127, 0.15);
+  border: 1px solid rgba(127, 127, 127, 0.35);
+}
+.acp-card .acp-card-result {
+  font-weight: bold;
+}
+.acp-card .acp-card-result.hit { color: #1f6fd1; }
+.acp-card .acp-card-result.crit-hit { color: #1a8f3a; }
+.acp-card .acp-card-result.miss { color: #b5651d; }
+.acp-card .acp-card-result.crit-miss { color: #b22222; }
+.acp-card .acp-card-margin {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(127, 127, 127, 0.15);
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+.acp-card .acp-card-note {
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.acp-card .acp-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(127, 127, 127, 0.35);
+}
+.acp-card .acp-chip {
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 0.75em;
+  line-height: 1.5;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  background: rgba(127, 127, 127, 0.1);
+  white-space: nowrap;
+}
+.acp-card .acp-chip.base { font-weight: bold; }
+.acp-card .acp-chip.pos {
+  color: #fff;
+  background: #2e7d32;
+  border-color: #1b5e20;
+}
+.acp-card .acp-chip.neg {
+  color: #fff;
+  background: #b23a3a;
+  border-color: #7f1d1d;
+}
+
+/* Foundry's own .dice-roll styling does the box and the slide-down; only tint the totals. */
+.acp-card .acp-card-roll {
+  margin-top: 2px;
+  cursor: pointer;
+}
+.acp-card .dice-total.acp-total-hit { color: #1f6fd1; }
+.acp-card .dice-total.acp-total-crit-hit { color: #1a8f3a; }
+.acp-card .dice-total.acp-total-miss { color: #b5651d; }
+.acp-card .dice-total.acp-total-crit-miss { color: #b22222; }
+.acp-card .dice-total.acp-total-damage { color: #8b1a1a; }
+.acp-card .acp-card-dmgtype {
+  font-size: 0.8em;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.acp-card .acp-card-damage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 2px solid rgba(127, 127, 127, 0.45);
+}
+.acp-card .acp-card-damage-entry {
+  cursor: grab;
+}
+.acp-card .acp-card-explain {
+  font-size: 0.75em;
+  opacity: 0.7;
+  text-align: center;
+}
+.acp-card .acp-card-damage-all {
+  margin-top: 4px;
+  text-align: center;
+  font-weight: bold;
+  cursor: grab;
+}
+.acp-card .acp-card-apply {
+  margin-top: 4px;
+  width: 100%;
+}/* The system frames draggable damage with an outset border; inside the card the dice box is the frame. */
+.acp-card .damage-message.acp-card-damage-entry {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+}
+
+/* "Roll damage" button on a strike card whose damage wasn't rolled automatically */
+.acp-card .acp-roll-damage {
+  margin-top: 4px;
+  width: 100%;
+  font-size: 0.95em;
+}
+.acp-card .acp-roll-damage[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Range row in the attack dialog (ranged attacks) */
+.acp-attack-dialog .acp-dlg-range .acp-dlg-label input[type='number'] {
+  width: 4.5em;
+  height: 1.6em;
+  text-align: center;
+}
+.acp-attack-dialog .acp-dlg-range-auto {
+  cursor: default;
+}
+.acp-attack-dialog .acp-dlg-range-auto i {
+  opacity: 0.6;
+  text-align: center;
+}
+
+/* Skill roll dialog: several "other" modifier rows */
+.acp-attack-dialog .acp-dlg-custom-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.acp-attack-dialog .acp-dlg-add-custom {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.acp-attack-dialog .acp-dlg-add-custom:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Skill roll dialog: equipment */
+.acp-attack-dialog .acp-dlg-equipment {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.acp-attack-dialog .acp-dlg-equipment-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.acp-attack-dialog .acp-dlg-equipment-extra.acp-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.acp-attack-dialog .acp-dlg-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.acp-attack-dialog .acp-dlg-inline input[type='number'] {
+  width: 3em;
+  height: 1.6em;
+  text-align: center;
+}
+
+/* Attack dialog: extra effort maneuvers under "Show Additional" */
+.acp-attack-dialog .acp-dlg-toggle-extra {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.acp-attack-dialog .acp-dlg-toggle-extra:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.acp-attack-dialog .acp-dlg-toggle-extra i {
+  transition: transform 0.15s;
+}
+.acp-attack-dialog .acp-dlg-toggle-extra.open i {
+  transform: rotate(180deg);
+}
+.acp-attack-dialog .acp-dlg-extra {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(127, 127, 127, 0.4);
+}
+.acp-attack-dialog .acp-dlg-mod.acp-dlg-fp {
+  color: #b8860b;
+  white-space: nowrap;
+}
+.acp-attack-dialog .acp-dlg-effort .acp-dlg-label em {
+  display: block;
+  font-size: 0.85em;
+}
+.acp-attack-dialog .acp-dlg-option.acp-disabled {
+  opacity: 0.4;
+}
+.acp-attack-dialog .acp-dlg-fp-line {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.acp-attack-dialog .acp-dlg-fp-line .neg {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+/* Strike card: extra effort line */
+.acp-card .acp-chip.acp-chip-fp {
+  color: #fff;
+  background: #b8860b;
+  border-color: #8a6508;
+}
+.acp-attack-dialog .acp-dlg-star {
+  color: #b8860b;
+}
+
+/* Attack dialog: Effect Modifiers (added by the system; Heroic Charge strikes out Move and Attack) */
+.acp-attack-dialog .acp-dlg-effect.acp-cancelled .acp-dlg-mod,
+.acp-attack-dialog .acp-dlg-effect.acp-cancelled .acp-dlg-label {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Range / Effect Modifiers slots: their sections lay out as if placed directly in the dialog. */
+.acp-attack-dialog .acp-dlg-slot {
+  display: contents;
+}
+
+/* A damage-only card (Basic Thrust / Swing) starts with the damage section: no divider above it. */
+.acp-card > .acp-card-damage:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* NPC/mini sheet: each attack table sits in its own .acp-combat wrapper, which must not change the
+   sheet's two-column layout (melee | ranged). */
+.gurps.modern-sheet .acp-combat.acp-combat-npc {
+  display: contents;
+}
+
+/* Critical hit (B556): the 3d6 roll on the Critical Hit / Head Blow Table and its result. */
+.acp-card .acp-card-crit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 2px solid rgba(26, 143, 58, 0.55);
+}
+.acp-card .acp-card-crit h3 i {
+  color: #d4a017;
+}
+.acp-card .acp-card-crit-text {
+  font-weight: bold;
+  color: #1a8f3a;
+}
+
+/* Critical miss (B556-557): red instead of green. */
+.acp-card .acp-card-crit.crit-miss {
+  border-top-color: rgba(178, 34, 34, 0.55);
+}
+.acp-card .acp-card-crit.crit-miss h3 i {
+  color: #b22222;
+}
+.acp-card .acp-card-crit.crit-miss .acp-card-crit-text {
+  color: #b22222;
+}
+
+/* Damage dialog for an OTF damage link: the damage type is the link's own, shown as text. */
+.acp-attack-dialog .acp-dlg-fixed-type {
+  align-self: center;
+  font-weight: bold;
+}
+
+/* ---------- OTF messages (links sent to chat) in the card style ---------- */
+
+.acp-card.acp-otf-card .acp-otf-body {
+  line-height: 2;
+}
+.acp-card.acp-otf-card .acp-otf-body.acp-otf-only {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: normal;
+}
+.acp-card.acp-otf-card .gurpslink.acp-otf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.12);
+  color: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.acp-card.acp-otf-card .acp-otf-only .gurpslink.acp-otf-link {
+  display: flex;
+  padding: 5px 10px;
+}
+.acp-card.acp-otf-card .gurpslink.acp-otf-link:hover {
+  background: rgba(127, 127, 127, 0.25);
+  border-color: rgba(127, 127, 127, 0.8);
+}
+.acp-card.acp-otf-card .gurpslink.acp-otf-link > i:first-child {
+  opacity: 0.75;
+}
+.acp-card.acp-otf-card .acp-otf-blind {
+  margin-left: auto;
+  opacity: 0.7;
+}
+
+/* -------------------------------------------- */
+/*  Feint                                       */
+/* -------------------------------------------- */
+.acp-attack-dialog .acp-dlg-feint .acp-dlg-feint-icon { color: #7a4fb5; }
+.acp-attack-dialog .acp-dlg-feint:has(input:checked) { background: rgba(122, 79, 181, 0.12); border-radius: 4px; }
+.acp-attack-dialog .acp-dlg-damage.acp-feint-off { opacity: 0.45; }
+.acp-card .acp-card-feint {
+  font-size: 0.8em;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: rgba(122, 79, 181, 0.18);
+  color: #5b3592;
+  white-space: nowrap;
+}
+.acp-card.acp-feint-secret { border-color: #7a4fb5; }
+.acp-card.acp-feint-secret .acp-card-title h3 i { color: #7a4fb5; }
+.acp-card .acp-feint-secret-hint { font-style: italic; opacity: 0.8; }
+
+/* -------------------------------------------- */
+/*  Defensive Grip                              */
+/* -------------------------------------------- */
+.acp-combat .acp-dg-toggle { margin-left: 2px; }
+.acp-combat .acp-dg-toggle.acp-disabled { cursor: default; pointer-events: none; }
+.acp-combat .acp-dg-toggle.acp-disabled:not(.active) { display: none; }
+.acp-attack-dialog .acp-dlg-grip-side { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 0.9em; }
+
+/* Skill window: other ways to roll the skill (other modules), e.g. "Influence roll". */
+.acp-attack-dialog .acp-dlg-roll-as {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.acp-attack-dialog .acp-dlg-roll-as > label {
+  font-weight: bold;
+}
+.acp-attack-dialog .acp-dlg-roll-as-extra {
+  margin-left: 1.4em;
+}
+
+/* Attack dialog: techniques for this attack's skill (under "Show Techniques") */
+.acp-attack-dialog .acp-dlg-toggle-tech {
+  margin-right: 12px;
+}
+.acp-attack-dialog .acp-dlg-tech-icon {
+  color: #b8860b;
+}
+.acp-attack-dialog .acp-dlg-techniques .acp-dlg-hint {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}

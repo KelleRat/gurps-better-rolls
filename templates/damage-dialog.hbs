@@ -1,0 +1,60 @@
+<div class='acp-attack-dialog acp-damage-dialog'>
+  <header class='acp-dlg-head'>
+    <span class='acp-dlg-weapon'>{{name}}</span>
+    <span class='acp-dlg-mode'></span>
+    <span class='acp-dlg-level'>{{base}}</span>
+  </header>
+
+  <section class='acp-dlg-section acp-dlg-grid'>
+    <h4>{{localize 'ACP.damage.type'}}</h4>
+    {{#if types.length}}
+      <select name='acp-damage-type'>
+        {{#each types}}
+          <option value='{{this.id}}' {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    {{else}}
+      <span class='acp-dlg-fixed-type'>{{#if fixedType}}{{fixedType}}{{else}}–{{/if}}</span>
+    {{/if}}
+  </section>
+
+  {{!-- Effect Modifiers the system adds to damage by itself; refreshed while the dialog is open. --}}
+  <div class='acp-dlg-slot' data-acp='effects-slot'>{{{effectsHtml}}}</div>
+
+  <section class='acp-dlg-section acp-dlg-grid'>
+    <h4>{{localize 'ACP.attack.otherDamage'}}</h4>
+    <div class='acp-dlg-custom-list'>
+      <div class='acp-dlg-custom acp-dlg-custom-row'>
+        <input type='number' name='acp-custom' value='0' step='1'>
+        <input type='text' name='acp-custom-desc' placeholder='{{localize "ACP.attack.otherPlaceholder"}}'>
+      </div>
+      <a class='acp-dlg-add-custom' data-acp='add-custom'><i class='fa-solid fa-plus'></i> {{localize 'ACP.skill.addModifier'}}</a>
+    </div>
+  </section>
+
+  {{#if bucket.show}}
+  <section class='acp-dlg-section acp-dlg-bucket'>
+    <label>
+      <input type='checkbox' name='acp-bucket' {{#if bucket.empty}}disabled{{/if}}>
+      {{localize 'ACP.attack.includeBucket'}}
+      <span class='acp-dlg-mod'>{{bucket.sumText}}</span>
+    </label>
+    {{#if bucket.empty}}
+      <div class='acp-dlg-hint'>{{localize 'ACP.attack.bucketEmpty'}}</div>
+    {{else}}
+      <ul class='acp-dlg-bucket-list'>
+        {{#each bucket.items}}<li>{{this}}</li>{{/each}}
+      </ul>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  <section class='acp-dlg-section acp-dlg-damage'>
+    <div class='acp-dlg-damage-total'>
+      <span class='acp-dlg-damage-base' title='{{formula}}'>{{base}}</span>
+      <i class='fa-solid fa-arrow-right'></i>
+      <b class='acp-dlg-damage-final' data-acp='damage'>{{base}}</b>
+      <span class='acp-dlg-mod' data-acp='damage-mod'></span>
+    </div>
+  </section>
+</div>

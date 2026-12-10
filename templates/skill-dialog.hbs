@@ -1,0 +1,109 @@
+<div class='acp-attack-dialog acp-skill-dialog'>
+  <header class='acp-dlg-head'>
+    <span class='acp-dlg-weapon'>{{name}}</span>
+    <span class='acp-dlg-level'>{{localize 'GURPS.level'}} <b>{{level}}</b></span>
+  </header>
+
+  {{!-- Other ways to roll this skill, offered by other modules (hook "acpSkillRollOptions"). --}}
+  {{#if rollAs.length}}
+  <section class='acp-dlg-section acp-dlg-roll-as'>
+    {{#each rollAs}}
+    <label class='acp-dlg-inline' title='{{this.hint}}'>
+      <input type='checkbox' name='acp-roll-as' value='{{this.index}}'>
+      <i class='{{this.icon}}'></i> {{this.label}}
+    </label>
+    <div class='acp-dlg-roll-as-extra acp-hidden' data-acp-roll-as='{{this.index}}'>{{{this.html}}}</div>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  <section class='acp-dlg-section acp-dlg-grid' data-acp-section='difficulty'>
+    <h4>{{localize 'GURPS.modifierTaskDifficulty'}}</h4>
+    <select name='acp-difficulty'>
+      {{#each difficulties}}
+        <option value='{{@index}}' {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+
+    {{#if showTime}}
+    <h4>{{localize 'ACP.skill.time.title'}}</h4>
+    <select name='acp-time'>
+      {{#each time}}
+        <option value='{{this.id}}' {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+    {{/if}}
+  </section>
+
+  {{#if showEquipment}}
+  <section class='acp-dlg-section acp-dlg-grid' data-acp-section='equipment'>
+    <h4>{{localize 'ACP.skill.equipment.title'}}</h4>
+    <div class='acp-dlg-equipment'>
+      <select name='acp-equipment'>
+        {{#each equipment}}
+          <option value='{{this.id}}' {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+        {{/each}}
+      </select>
+      <label class='acp-dlg-inline' title='{{localize "ACP.skill.tlHint"}}'>
+        <input type='checkbox' name='acp-tl' {{#if techLevel}}checked{{/if}}> {{localize 'ACP.skill.tl'}}
+      </label>
+    </div>
+
+    <span></span>
+    <div class='acp-dlg-equipment-extra'>
+      <label class='acp-dlg-inline'>
+        <input type='number' name='acp-missing' value='0' min='0' step='1'> {{localize 'ACP.skill.missing'}}
+      </label>
+      <label class='acp-dlg-inline'>
+        <input type='checkbox' name='acp-damaged'> {{localize 'ACP.skill.damaged'}} <span class='acp-dlg-mod neg'>-1</span>
+      </label>
+    </div>
+  </section>
+  {{/if}}
+
+  {{!-- Effect Modifiers the system adds by itself; refreshed while the dialog is open. --}}
+  <div class='acp-dlg-slot' data-acp='effects-slot'>{{{effectsHtml}}}</div>
+
+  <section class='acp-dlg-section acp-dlg-grid'>
+    <h4>{{localize 'ACP.attack.other'}}</h4>
+    <div class='acp-dlg-custom-list'>
+      <div class='acp-dlg-custom acp-dlg-custom-row'>
+        <input type='number' name='acp-custom' value='0' step='1'>
+        <input type='text' name='acp-custom-desc' placeholder='{{localize "ACP.attack.otherPlaceholder"}}'>
+      </div>
+      <a class='acp-dlg-add-custom' data-acp='add-custom'><i class='fa-solid fa-plus'></i> {{localize 'ACP.skill.addModifier'}}</a>
+    </div>
+  </section>
+
+  {{#if bucket.show}}
+  <section class='acp-dlg-section acp-dlg-bucket'>
+    <label>
+      <input type='checkbox' name='acp-bucket' {{#if bucket.empty}}disabled{{/if}}>
+      {{localize 'ACP.attack.includeBucket'}}
+      <span class='acp-dlg-mod'>{{bucket.sumText}}</span>
+    </label>
+    {{#if bucket.empty}}
+      <div class='acp-dlg-hint'>{{localize 'ACP.attack.bucketEmpty'}}</div>
+    {{else}}
+      <ul class='acp-dlg-bucket-list'>
+        {{#each bucket.items}}<li>{{this}}</li>{{/each}}
+      </ul>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{!-- Blind: only the GM sees the result (senses start ticked). --}}
+  <section class='acp-dlg-section acp-dlg-blind' data-acp-section='blind'>
+    <label>
+      <input type='checkbox' name='acp-blind' {{#if blind}}checked{{/if}}>
+      <i class='fa-solid fa-eye-slash'></i> {{localize 'ACP.skill.blind'}}
+    </label>
+  </section>
+
+  <footer class='acp-dlg-total'>
+    <span>{{level}} <span data-acp='mods'>+0</span> =</span>
+    <b class='acp-dlg-effective' data-acp='effective'>{{level}}</b>
+    <span class='acp-dlg-chance' data-acp='chance'></span>
+    <span class='acp-dlg-max acp-hidden' data-acp='max'></span>
+  </footer>
+</div>

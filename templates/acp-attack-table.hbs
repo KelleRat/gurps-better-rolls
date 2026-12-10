@@ -1,0 +1,99 @@
+{{!-- Condensed attack table: one row per weapon; its modes (Swing, Thrust, ...) are chosen from a menu.
+     Every mode is rendered as its own row so the system's roll / edit / delete bindings keep working;
+     only the selected mode's row is visible. Based on GURPS 0.18.27 modern/partials/attack-table.hbs. --}}
+<div class='ms-section' data-section='{{section}}'>
+  {{>section-header icon=icon title=title count=(acpAttackCount items) collapsible=true}}
+  <div class='ms-section-content'>
+    <div class='ms-attacks-list ms-{{attackType}}-attacks'>
+      <div class='ms-attack-header'>
+        <span class='ms-attack-name'>{{title}}</span>
+        <span class='ms-attack-usage'>{{localize 'GURPS.usage'}}</span>
+        <span class='ms-attack-level'>{{localize 'GURPS.level'}}</span>
+        <span class='ms-attack-damage'>{{localize 'GURPS.damage'}}</span>
+        {{#if isMelee}}
+          <span class='ms-attack-reach'>{{localize 'GURPS.reach'}}</span>
+          <span class='ms-attack-parry'>{{localize 'GURPS.parry'}}</span>
+          <span class='ms-attack-block'>{{localize 'GURPS.block'}}</span>
+        {{else}}
+          <span class='ms-attack-acc'>{{localize 'GURPS.acc'}}</span>
+          <span class='ms-attack-range'>{{localize 'GURPS.range'}}</span>
+          <span class='ms-attack-bulk'>{{localize 'GURPS.bulk'}}</span>
+        {{/if}}
+        <span></span>
+      </div>
+      {{#each (acpAttackGroups items otfPrefix=otfPrefix path=path isMelee=isMelee editAction=editAction deleteAction=deleteAction) as |group|}}
+        <div class='acp-attack-group' data-acp-group='{{group.name}}'>
+          {{#each group.modes}}
+            <div class='ms-attack-row acp-mode-row{{#unless @first}} acp-hidden{{/unless}}'
+              data-acp-action='{{this.acpAction}}' data-acp-grip='{{this.acpGrip}}'
+              data-acp-level='{{this.level}}' data-acp-damage='{{this.damage}}' data-acp-acc='{{this.acc}}'
+              data-acp-st='{{this.st}}'
+              data-acp-key='{{this.acpKey}}'{{#if this.acpVirtual}} data-acp-virtual='1'{{/if}}{{#if this.acpPlainParry}} data-acp-plain-parry='1'{{/if}}>
+              <span class='ms-attack-name'>
+                {{>dice-button otf=this.acpOtf.attack text=group.name}}
+                {{#if this.acpGripChoice}}
+                  <span class='acp-grip-toggle{{#if this.acpTwoHanded}} active{{/if}}' role='button'
+                    title='{{#if this.acpTwoHanded}}{{localize "ACP.grip.usingTwo"}}{{else}}{{localize "ACP.grip.usingOne"}}{{/if}}'>
+                    <i class='fa-solid fa-hands'></i>
+                  </span>
+                {{else if this.acpTwoHanded}}
+                  <span class='acp-grip-fixed' title='{{localize "ACP.grip.twoOnly"}}'><i class='fa-solid fa-hands'></i></span>
+                {{/if}}
+                {{#if group.isMelee}}{{#unless this.acpVirtual}}
+                  <span class='acp-grip-toggle acp-dg-toggle' role='button' title='{{localize "ACP.grip.defensiveOff"}}'>
+                    <i class='fa-solid fa-shield-halved'></i>
+                  </span>
+                {{/unless}}{{/if}}
+              </span>
+              <span class='ms-attack-usage'>
+                {{#if group.multiAction}}
+                  <span class='acp-mode-dropdown'>
+                    <span class='acp-mode-selected' title='{{localize "ACP.chooseMode"}}'>
+                      <span class='acp-mode-label'>{{this.acpAction}}</span>
+                      <i class='fa-solid fa-caret-down'></i>
+                    </span>
+                    <span class='acp-mode-options'>
+                      {{#each group.actions}}
+                        <span class='acp-mode-option' data-acp-action='{{this.label}}'>
+                          <span class='acp-opt-mode'>{{this.label}}</span>
+                          <span class='acp-opt-level'>{{this.level}}</span>
+                          <span class='acp-opt-damage'>{{this.damage}}</span>
+                        </span>
+                      {{/each}}
+                    </span>
+                  </span>
+                {{else}}
+                  {{this.acpAction}}
+                {{/if}}
+              </span>
+              <span class='ms-attack-level'>{{this.level}}</span>
+              <span
+                class='ms-attack-damage'>{{>dice-button otf=this.acpOtf.damage level=null text=this.damage damage=true color='var(--ms-hp)'}}</span>
+              {{#if group.isMelee}}
+                <span class='ms-attack-reach'>{{this.reach}}</span>
+                <span
+                  class='ms-attack-parry'>{{#if this.parry}}{{>dice-button otf=this.acpOtf.parry level=null text=this.parry color='var(--ms-text-muted)'}}{{/if}}</span>
+                <span
+                  class='ms-attack-block'>{{#if this.block}}{{>dice-button otf=this.acpOtf.block level=null text=this.block damage=false color='var(--ms-text-muted)'}}{{/if}}</span>
+              {{else}}
+                <span class='ms-attack-acc {{gmod this.acc}}' data-name="{{localize 'GURPS.accForWeapon' weapon=this.name}}"
+                  data-otf='{{{displayNumber this.acc}}} Acc'>{{this.acc}}</span>
+                <span class='ms-attack-range'>{{this.range}}</span>
+                <span class='ms-attack-bulk {{gmod this.bulk}}' data-name="{{localize 'GURPS.bulkForWeapon' weapon=this.name}}"
+                  data-otf='{{displayNumber this.bulk}} Bulk'>{{{displayNumber this.bulk}}}</span>
+              {{/if}}
+              {{#if this.acpVirtual}}
+                <span class='ms-row-actions acp-row-actions-virtual' title='{{this.acpVirtualHint}}'></span>
+              {{else}}
+                {{>row-actions editAction=group.editAction deleteAction=group.deleteAction key=this.acpKey}}
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class='ms-empty'>{{localize 'GURPS.none'}}</div>
+      {{/each}}
+      {{>add-row action=addAction label=addLabel}}
+    </div>
+  </div>
+</div>

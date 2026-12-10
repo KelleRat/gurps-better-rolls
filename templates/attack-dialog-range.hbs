@@ -1,0 +1,28 @@
+{{!-- Range row of the attack dialog; re-rendered on its own when the target or tokens move. --}}
+{{#if range}}
+  <section class='acp-dlg-section'>
+    <h4>{{localize 'ACP.attack.range'}}</h4>
+    {{#if range.auto}}
+      <div class='acp-dlg-option acp-dlg-range acp-dlg-range-auto'>
+        <i class='fa-solid fa-ruler'></i>
+        <span class='acp-dlg-mod {{range.modClass}}'>{{range.modText}}</span>
+        <span class='acp-dlg-label'>
+          {{range.yards}} {{range.units}} {{localize 'ACP.attack.rangeTo' name=range.targetName}}
+        </span>
+      </div>
+    {{else}}
+      <label class='acp-dlg-option acp-dlg-range'>
+        <input type='checkbox' name='acp-range' {{#if range.measured}}checked{{/if}}>
+        <span class='acp-dlg-mod {{range.modClass}}' data-acp='range-mod'>{{range.modText}}</span>
+        <span class='acp-dlg-label'>
+          <input type='number' name='acp-range-yards' value='{{range.yards}}' min='0' step='1'> {{localize 'ACP.attack.yards'}}
+          {{#if range.targetName}}
+            {{localize 'ACP.attack.rangeTo' name=range.targetName}}
+          {{else}}
+            <em>({{localize 'ACP.attack.rangeNoTarget'}})</em>
+          {{/if}}
+        </span>
+      </label>
+    {{/if}}
+  </section>
+{{/if}}

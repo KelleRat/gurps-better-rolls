@@ -1,0 +1,182 @@
+<div class='acp-attack-dialog'>
+  <header class='acp-dlg-head'>
+    <span class='acp-dlg-weapon'>{{weapon}}</span>
+    <span class='acp-dlg-mode'>{{mode}}{{#if twoHanded}} <i class='fa-solid fa-hands' title='{{localize "ACP.grip.usingTwo"}}'></i>{{/if}}{{#if grip}} <i class='fa-solid fa-shield-halved' title='{{localize "ACP.grip.defensive"}}'></i>{{/if}}</span>
+    <span class='acp-dlg-level'>{{localize 'GURPS.level'}} <b>{{level}}</b></span>
+  </header>
+
+  {{#if showOptions}}
+    <section class='acp-dlg-section'>
+      <h4>{{localize 'ACP.attack.options'}}</h4>
+      <div class='acp-dlg-options'>
+        {{!-- Feint: rolled as normal, shown to players as a miss; the GM gets a secret 3d roll. --}}
+        <label class='acp-dlg-option acp-dlg-feint' title='{{localize "ACP.feint.hint"}}'>
+          <input type='checkbox' name='acp-feint'>
+          <span class='acp-dlg-mod acp-dlg-feint-icon'><i class='fa-solid fa-masks-theater'></i></span>
+          <span class='acp-dlg-label'><b>{{localize 'ACP.feint.label'}}</b></span>
+        </label>
+        {{#each hitOptions}}
+          <label class='acp-dlg-option'>
+            <input type='checkbox' name='acp-option' value='{{this.id}}'>
+            <span class='acp-dlg-mod {{this.modClass}}' data-acp-modfor='{{this.id}}'>{{this.modText}}</span>
+            <span class='acp-dlg-label'>{{this.label}}{{#if this.note}} <em>({{this.note}})</em>{{/if}}</span>
+            {{#if this.leveled}}
+              <span class='acp-dlg-levels' title='{{this.levelTitle}}'>
+                &times;<input type='number' name='acp-level-{{this.id}}' data-option='{{this.id}}' value='1' min='1' max='{{this.levelMax}}'>
+              </span>
+            {{/if}}
+          </label>
+        {{/each}}
+      </div>
+
+      {{!-- Techniques for this attack's skill: roll at the technique's level instead. Folded away until asked for. --}}
+      {{#if techniques.length}}
+        <a class='acp-dlg-toggle-extra acp-dlg-toggle-tech' data-acp='toggle-tech' title='{{localize "ACP.attack.techniqueHint"}}'>
+          <i class='fa-solid fa-chevron-down'></i>
+          <span data-acp='toggle-tech-label'>{{localize 'ACP.attack.showTechniques' count=techniques.length}}</span>
+        </a>
+        <div class='acp-dlg-extra acp-dlg-techniques acp-hidden' data-acp='techniques'>
+          <div class='acp-dlg-options'>
+            {{#each techniques}}
+              <label class='acp-dlg-option acp-dlg-technique' title='{{this.notes}}'>
+                <input type='checkbox' name='acp-technique' value='{{@index}}'>
+                <span class='acp-dlg-mod {{this.modClass}}'>{{this.modText}}</span>
+                <span class='acp-dlg-label'>
+                  <i class='fa-solid fa-hand-fist acp-dlg-tech-icon'></i> <b>{{this.name}}</b>
+                  <em>({{localize 'ACP.attack.techniqueLevel' level=this.level}})</em>
+                </span>
+              </label>
+            {{/each}}
+          </div>
+        </div>
+      {{/if}}
+
+      {{!-- Extra effort maneuvers (cost FP), folded away until asked for. --}}
+      {{#if showExtra}}
+        <a class='acp-dlg-toggle-extra' data-acp='toggle-extra'>
+          <i class='fa-solid fa-chevron-down'></i>
+          <span data-acp='toggle-extra-label'>{{localize 'ACP.attack.showAdditional'}}</span>
+        </a>
+        <div class='acp-dlg-extra acp-hidden' data-acp='extra'>
+          {{#if weaponMasterAvailable}}
+            <label class='acp-dlg-option acp-dlg-trait' title='{{weaponMasterInfo.hint}}'>
+              <input type='checkbox' name='acp-weapon-master' {{#if weaponMaster}}checked{{/if}}>
+              <span class='acp-dlg-mod {{weaponMasterInfo.modClass}}'>{{weaponMasterInfo.modText}}</span>
+              <span class='acp-dlg-label'>
+                <i class='fa-solid fa-star acp-dlg-star'></i> <b>{{localize 'ACP.attack.weaponMaster'}}</b>
+                {{#if weaponMasterInfo.skill.name}}<em>({{weaponMasterInfo.skill.name}}-{{weaponMasterInfo.skill.level}})</em>{{/if}}
+              </span>
+            </label>
+          {{/if}}
+          <div class='acp-dlg-options'>
+            {{#each effort}}
+              <label class='acp-dlg-option acp-dlg-effort' title='{{this.desc}}'>
+                <input type='checkbox' name='acp-effort' value='{{this.id}}'>
+                <span class='acp-dlg-mod acp-dlg-fp'>{{this.costText}}</span>
+                <span class='acp-dlg-label'><b>{{this.name}}</b> <em>{{this.desc}}</em></span>
+              </label>
+            {{/each}}
+          </div>
+          <div class='acp-dlg-fp-line'>
+            {{#if fp}}{{localize 'ACP.attack.fpNow' value=fp.value max=fp.max}}{{/if}}
+            <span data-acp='fp-spend'></span>
+          </div>
+        </div>
+      {{/if}}
+    </section>
+  {{/if}}
+
+  {{!-- Defensive Grip on this weapon: applied like an effect. --}}
+  {{#if grip}}
+    <section class='acp-dlg-section acp-dlg-grip'>
+      <h4>{{localize 'ACP.grip.defensive'}}</h4>
+      {{#each grip.rows}}
+        <div class='acp-dlg-option acp-dlg-range acp-dlg-range-auto acp-dlg-effect'>
+          <i class='fa-solid fa-shield-halved'></i>
+          <span class='acp-dlg-mod {{this.modClass}}'>{{this.modText}}</span>
+          <span class='acp-dlg-label'>{{this.label}}</span>
+        </div>
+      {{/each}}
+    </section>
+  {{/if}}
+
+  {{!-- Range and Effect Modifiers: rendered separately so they can refresh while the dialog is open. --}}
+  <div class='acp-dlg-slot' data-acp='range-slot'>{{{rangeHtml}}}</div>
+  <div class='acp-dlg-slot' data-acp='light-slot'>{{{lightHtml}}}</div>
+  <div class='acp-dlg-slot' data-acp='effects-slot'>{{{effectsHtml}}}</div>
+
+  <section class='acp-dlg-section acp-dlg-grid'>
+    <h4>{{localize 'ACP.attack.hitLocation'}}</h4>
+    <select name='acp-hitloc'>
+      {{#each locations}}
+        <option value='{{this.key}}' {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+
+    <h4>{{localize 'ACP.attack.other'}}</h4>
+    <div class='acp-dlg-custom'>
+      <input type='number' name='acp-custom' value='0' step='1'>
+      <input type='text' name='acp-custom-desc' placeholder='{{localize "ACP.attack.otherPlaceholder"}}'>
+    </div>
+  </section>
+
+  {{#if bucket.show}}
+  <section class='acp-dlg-section acp-dlg-bucket'>
+    <label>
+      <input type='checkbox' name='acp-bucket' {{#if bucket.empty}}disabled{{/if}}>
+      {{localize 'ACP.attack.includeBucket'}}
+      <span class='acp-dlg-mod'>{{bucket.sumText}}</span>
+    </label>
+    {{#if bucket.empty}}
+      <div class='acp-dlg-hint'>{{localize 'ACP.attack.bucketEmpty'}}</div>
+    {{else}}
+      <ul class='acp-dlg-bucket-list'>
+        {{#each bucket.items}}<li>{{this}}</li>{{/each}}
+      </ul>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  <footer class='acp-dlg-total'>
+    <span>{{level}} <span data-acp='mods'>+0</span> =</span>
+    <b class='acp-dlg-effective' data-acp='effective'>{{level}}</b>
+    <span class='acp-dlg-chance' data-acp='chance'></span>
+    <span class='acp-dlg-max acp-hidden' data-acp='max'></span>
+  </footer>
+
+  {{#if damage.text}}
+    <section class='acp-dlg-section acp-dlg-damage'>
+      <h4>{{localize 'GURPS.damage'}}</h4>
+      {{#if damageOptions.length}}
+        <div class='acp-dlg-options'>
+          {{#each damageOptions}}
+            <label class='acp-dlg-option'>
+              <input type='checkbox' name='acp-option' value='{{this.id}}'>
+              <span class='acp-dlg-mod {{this.modClass}}'>{{this.modText}}</span>
+              <span class='acp-dlg-label'>{{this.label}}{{#if this.note}} <em>({{this.note}})</em>{{/if}}</span>
+            </label>
+          {{/each}}
+        </div>
+      {{/if}}
+      <div class='acp-dlg-grid'>
+        <h4>{{localize 'ACP.attack.otherDamage'}}</h4>
+        <div class='acp-dlg-custom'>
+          <input type='number' name='acp-custom-dmg' value='0' step='1'>
+          <span></span>
+        </div>
+      </div>
+      <div class='acp-dlg-damage-total'>
+        <span class='acp-dlg-damage-base' title='{{damage.text}}'>{{damage.base}}</span>
+        <i class='fa-solid fa-arrow-right'></i>
+        <b class='acp-dlg-damage-final' data-acp='damage'>{{damage.base}}</b>
+        <span class='acp-dlg-mod' data-acp='damage-mod'></span>
+      </div>
+      {{#if damage.canRoll}}
+        <label class='acp-dlg-roll-damage'>
+          <input type='checkbox' name='acp-roll-damage' checked>
+          {{localize 'ACP.attack.rollDamageOnHit'}}
+        </label>
+      {{/if}}
+    </section>
+  {{/if}}
+</div>

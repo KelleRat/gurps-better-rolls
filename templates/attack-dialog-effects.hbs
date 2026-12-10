@@ -1,0 +1,13 @@
+{{!-- Effect Modifiers the system adds by itself: shown, counted in the total, not editable. --}}
+{{#if effects.length}}
+  <section class='acp-dlg-section'>
+    <h4>{{localize 'ACP.attack.effects'}}</h4>
+    {{#each effects}}
+      <div class='acp-dlg-option acp-dlg-range acp-dlg-range-auto acp-dlg-effect' {{#if this.moveAndAttack}}data-acp-effect-mna{{/if}}>
+        <i class='fa-solid {{#if this.icon}}{{this.icon}}{{else}}fa-wand-magic-sparkles{{/if}}'></i>
+        <span class='acp-dlg-mod {{this.modClass}}'>{{this.modText}}</span>
+        <span class='acp-dlg-label'>{{this.label}}{{#if this.max}} <em>({{localize 'ACP.attack.maxNote' max=this.max}})</em>{{/if}}</span>
+      </div>
+    {{/each}}
+  </section>
+{{/if}}

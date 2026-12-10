@@ -1,0 +1,103 @@
+<div class='acp-attack-dialog acp-defense-dialog'>
+  <header class='acp-dlg-head'>
+    <span class='acp-dlg-weapon'>{{name}}</span>
+    <span class='acp-dlg-mode'>{{weapon}}{{#if mode}} ({{mode}}){{/if}}</span>
+    <span class='acp-dlg-level'>{{localize 'GURPS.level'}} <b>{{level}}</b></span>
+  </header>
+
+  {{#if showOptions}}
+    <section class='acp-dlg-section'>
+      <h4>{{localize 'ACP.defense.options'}}</h4>
+      <div class='acp-dlg-options'>
+        {{#each options}}
+          <label class='acp-dlg-option'>
+            <input type='checkbox' name='acp-option' value='{{this.id}}' {{#if this.checked}}checked{{/if}}>
+            <span class='acp-dlg-mod {{this.modClass}}' data-acp-modfor='{{this.id}}'>{{this.modText}}</span>
+            <span class='acp-dlg-label'>{{this.label}}</span>
+            {{#if this.leveled}}
+              <span class='acp-dlg-levels' title='{{this.levelTitle}}'>
+                &times;<input type='number' name='acp-level-{{this.id}}' data-option='{{this.id}}' value='1' min='1' max='{{this.levelMax}}'>
+              </span>
+            {{/if}}
+          </label>
+        {{/each}}
+      </div>
+
+      {{!-- Extra effort (costs FP), folded away until asked for. --}}
+      {{#if effort.length}}
+        <a class='acp-dlg-toggle-extra' data-acp='toggle-extra'>
+          <i class='fa-solid fa-chevron-down'></i>
+          <span data-acp='toggle-extra-label'>{{localize 'ACP.attack.showAdditional'}}</span>
+        </a>
+        <div class='acp-dlg-extra acp-hidden' data-acp='extra'>
+          <div class='acp-dlg-options'>
+            {{#each effort}}
+              <label class='acp-dlg-option acp-dlg-effort' title='{{this.desc}}'>
+                <input type='checkbox' name='acp-effort' value='{{this.id}}'>
+                <span class='acp-dlg-mod acp-dlg-fp'>{{this.costText}}</span>
+                <span class='acp-dlg-label'><b>{{this.name}}</b> <em>{{this.desc}}</em></span>
+              </label>
+            {{/each}}
+          </div>
+          <div class='acp-dlg-fp-line'>
+            {{#if fp}}{{localize 'ACP.attack.fpNow' value=fp.value max=fp.max}}{{/if}}
+            <span data-acp='fp-spend'></span>
+          </div>
+        </div>
+      {{/if}}
+    </section>
+  {{/if}}
+
+  {{!-- Defensive Grip on this weapon: applied like an effect; -1 instead of +1 from the side. --}}
+  {{#if grip}}
+    <section class='acp-dlg-section acp-dlg-grip'>
+      <h4>{{localize 'ACP.grip.defensive'}}</h4>
+      <div class='acp-dlg-option acp-dlg-range acp-dlg-range-auto acp-dlg-effect'>
+        <i class='fa-solid fa-shield-halved'></i>
+        <span class='acp-dlg-mod pos' data-acp='grip-mod'>+1</span>
+        <span class='acp-dlg-label' data-acp='grip-label'>{{localize 'ACP.grip.parryFront'}}</span>
+        {{#unless grip.sideOption}}
+          <label class='acp-dlg-grip-side'><input type='checkbox' name='acp-grip-side'> {{localize 'ACP.grip.fromSide'}}</label>
+        {{/unless}}
+      </div>
+    </section>
+  {{/if}}
+
+  {{!-- Effect Modifiers the system adds by itself; refreshed while the dialog is open. --}}
+  <div class='acp-dlg-slot' data-acp='effects-slot'>{{{effectsHtml}}}</div>
+
+  <section class='acp-dlg-section acp-dlg-grid'>
+    <h4>{{localize 'ACP.attack.other'}}</h4>
+    <div class='acp-dlg-custom-list'>
+      <div class='acp-dlg-custom acp-dlg-custom-row'>
+        <input type='number' name='acp-custom' value='0' step='1'>
+        <input type='text' name='acp-custom-desc' placeholder='{{localize "ACP.attack.otherPlaceholder"}}'>
+      </div>
+      <a class='acp-dlg-add-custom' data-acp='add-custom'><i class='fa-solid fa-plus'></i> {{localize 'ACP.skill.addModifier'}}</a>
+    </div>
+  </section>
+
+  {{#if bucket.show}}
+  <section class='acp-dlg-section acp-dlg-bucket'>
+    <label>
+      <input type='checkbox' name='acp-bucket' {{#if bucket.empty}}disabled{{/if}}>
+      {{localize 'ACP.attack.includeBucket'}}
+      <span class='acp-dlg-mod'>{{bucket.sumText}}</span>
+    </label>
+    {{#if bucket.empty}}
+      <div class='acp-dlg-hint'>{{localize 'ACP.attack.bucketEmpty'}}</div>
+    {{else}}
+      <ul class='acp-dlg-bucket-list'>
+        {{#each bucket.items}}<li>{{this}}</li>{{/each}}
+      </ul>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  <footer class='acp-dlg-total'>
+    <span>{{level}} <span data-acp='mods'>+0</span> =</span>
+    <b class='acp-dlg-effective' data-acp='effective'>{{level}}</b>
+    <span class='acp-dlg-chance' data-acp='chance'></span>
+    <span class='acp-dlg-max acp-hidden' data-acp='max'></span>
+  </footer>
+</div>

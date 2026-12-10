@@ -1,0 +1,260 @@
+{
+  "ACP": {
+    "chooseMode": "Choose attack mode",
+    "grip": {
+      "usingOne": "Using one hand. Click to use two hands.",
+      "usingTwo": "Using two hands. Click to use one hand.",
+      "twoOnly": "This attack requires two hands.",
+      "defensive": "Defensive Grip",
+      "defensiveOff": "Defensive Grip: off. Click to use it. Parry +1 from the front (−1 from the side). One-handed: the free hand goes on the weapon (it must be empty), −2 to hit, +1 damage. Two-handed: swings −2 damage or −1 per die, whichever is worse.",
+      "defensiveOn": "Defensive Grip: on. Click to let go. Parry +1 from the front (−1 from the side). One-handed: the free hand goes on the weapon (it must be empty), −2 to hit, +1 damage. Two-handed: swings −2 damage or −1 per die, whichever is worse.",
+      "toHit": "to hit (second hand on the weapon)",
+      "toDamage": "to damage",
+      "swingDamage": "to swing damage (−2 or −1 per die, the worse)",
+      "noAttackChange": "no change to this attack",
+      "parryFront": "to Parry (attack from the front)",
+      "parrySide": "to Parry (attack from the side)",
+      "fromSide": "from the side"
+    },
+    "attack": {
+      "title": "Attack: {weapon}",
+      "roll": "Roll",
+      "options": "Attack options",
+      "hitLocation": "Hit location",
+      "other": "Other modifier",
+      "otherPlaceholder": "Reason (optional)",
+      "otherDefault": "other modifier",
+      "includeBucket": "Include Modifier Bucket",
+      "bucketEmpty": "The Modifier Bucket is empty.",
+      "deceptiveLevels": "Levels of Deceptive Attack (-2 to hit, -1 to the target's defense, per level)",
+      "range": "Range",
+      "effects": "Effect Modifiers",
+      "yards": "yds",
+      "rangeTo": "to {name}",
+      "rangeAuto": "added automatically by GURPS tagged modifiers",
+      "rangeNoTarget": "no target: type the distance",
+      "rangeDesc": "for range ({yards} yds)",
+      "aimTurns": "Turns spent aiming: the weapon's Acc for the first turn, +1 for each extra turn (max 3 turns, B364)",
+      "maxNote": "max {max}",
+      "perDieNote": "or +1 per die, if better",
+      "otherDamage": "Other damage",
+      "otherDamageDefault": "damage modifier",
+      "rollDamageOnHit": "Roll damage automatically on a hit",
+      "showAdditional": "Show Additional",
+      "hideAdditional": "Hide Additional",
+      "showTechniques": "Show Techniques ({count})",
+      "hideTechniques": "Hide Techniques",
+      "techniqueLevel": "level {level}",
+      "techniqueDesc": "technique: {name}",
+      "techniqueHint": "Rolls at the technique's level instead of the skill's. Don't also pick a penalty the technique already covers (e.g. the hit location of a Targeted Attack).",
+      "fpCost": "{fp} FP",
+      "fpNow": "FP {value}/{max}",
+      "fpSpend": "spends {fp} FP after the roll",
+      "weaponMaster": "Weapon Master",
+      "weaponMasterHint": "{skill} {level} vs DX {dx}: +{perDie} damage per die"
+    },
+    "effort": {
+      "title": "Extra Effort",
+      "rapidRecovery": {
+        "name": "Rapid Recovery",
+        "desc": "Ready an unready melee weapon instantly."
+      },
+      "mightyBlow": {
+        "name": "Mighty Blow",
+        "desc": "+2 to damage, or +1 per die, whichever is larger. Regular Attack (melee) only."
+      },
+      "flurryOfBlows": {
+        "name": "Flurry of Blows",
+        "desc": "Halve the Rapid Strike penalty (round down), 1 FP per attack. Needs Rapid Strike."
+      },
+      "heroicCharge": {
+        "name": "Heroic Charge",
+        "desc": "Ignore Move and Attack penalties."
+      },
+      "giantStep": {
+        "name": "Giant Step",
+        "desc": "Take an additional step, either before or after the attack."
+      },
+      "feverishDefense": {
+        "name": "Feverish Defense",
+        "desc": "+2 to one active defense roll."
+      }
+    },
+    "skill": {
+      "title": "Skill Roll: {name}",
+      "titleSpell": "Spell: {name}",
+      "average": "Average (no modifier)",
+      "addModifier": "Another modifier",
+      "equipment": {
+        "title": "Equipment",
+        "basic": "Basic equipment",
+        "improvised": "Improvised equipment",
+        "none": "No equipment"
+      },
+      "tl": "TL skill",
+      "tlHint": "Skills with a tech level take bigger penalties for missing or improvised equipment (-10 / -5 instead of -5 / -2). Ticked automatically when the skill's name has /TL.",
+      "missing": "missing important items (-1 each)",
+      "missingDesc": "missing important items ({count})",
+      "damaged": "Damaged equipment",
+      "time": {
+        "title": "Time spent",
+        "normal": "Normal time",
+        "extra": "Extra time (x{times})",
+        "haste": "Haste ({cut}% less time)"
+      },
+      "titleAttribute": "Attribute Roll: {name}",
+      "titleSense": "Sense Roll: {name}",
+      "blind": "Blind roll (only the GM sees the result)",
+      "titleControl": "Self-Control Roll: {name}"
+    },
+    "defense": {
+      "dodge": "Dodge",
+      "parry": "Parry",
+      "block": "Block",
+      "titleWith": "{defense}: {weapon}",
+      "options": "Defense options",
+      "deceptiveLevels": "Levels of the attacker's Deceptive Attack (-1 to this defense per level)",
+      "riposteLevels": "Riposte: the penalty you take on this Parry (MA124)"
+    },
+    "defensive": {
+      "effect": "Defensive Attack",
+      "description": "+1 to Parry and Block until your next turn (Defensive Attack, MA100)."
+    },
+    "card": {
+      "meleeStrike": "Melee Strike: {weapon}",
+      "rangedStrike": "Ranged Strike: {weapon}",
+      "damage": "Damage: {weapon}",
+      "target": "Target",
+      "result": "Result",
+      "by": "by",
+      "hit": "Hit",
+      "miss": "Miss",
+      "critHit": "Critical Hit",
+      "critMiss": "Critical Miss",
+      "skillRoll": "Skill Roll: {weapon}",
+      "spellRoll": "Spell: {weapon}",
+      "success": "Success",
+      "failure": "Failure",
+      "critSuccess": "Critical Success",
+      "critFailure": "Critical Failure",
+      "base": "Skill",
+      "autoFail": "17-18 always misses",
+      "location": "Location",
+      "dragHint": "Drag onto a token to apply this damage",
+      "rollDamage": "Roll damage",
+      "noActor": "Better Rolls: can't find the character who made this attack.",
+      "baseDefense": "Defense",
+      "attributeRoll": "Attribute: {weapon}",
+      "senseRoll": "Sense: {weapon}",
+      "baseAttribute": "Attribute",
+      "baseSense": "Sense",
+      "controlRoll": "Self-Control: {weapon}",
+      "baseControl": "CR"
+    },
+    "settings": {
+      "enabled": {
+        "name": "Use the alternative Combat tab",
+        "hint": "Replace the Combat tab of the GURPS Modern character sheet, and the attack tables of the NPC/mini sheet, with this module's layout. Requires reload."
+      },
+      "skillDialog": {
+        "name": "Skill roll dialog",
+        "hint": "Clicking a skill's or spell's roll button on the Modern sheet opens a dialog to choose modifiers; the Modifier Bucket is left out unless you tick it in. Alt+click always rolls straight away with the bucket."
+      },
+      "defenseDialog": {
+        "name": "Defense roll dialog",
+        "hint": "Clicking Dodge on the Modern sheet, or a melee weapon's Parry or Block, opens a dialog to choose modifiers; the Modifier Bucket is left out unless you tick it in. Alt+click always rolls straight away with the bucket."
+      },
+      "attackDialog": {
+        "name": "Attack modifier dialog",
+        "hint": "Clicking an attack's roll button opens a dialog to choose modifiers, and its damage opens the damage dialog; the Modifier Bucket is left out unless you tick it in. Alt+click always rolls straight away with the bucket."
+      },
+      "blindSenses": {
+        "name": "Sense rolls are blind",
+        "hint": "Vision, Hearing, Taste/Smell and Touch rolls start with \"Blind roll\" ticked in the roll dialog, so only the GM sees the result. Untick it in the dialog to roll openly."
+      },
+      "chatOtf": {
+        "name": "Roll dialogs for OTF links in chat",
+        "hint": "Clicking an OTF link in chat (attributes, senses, skills, spells, CR, attacks, Dodge/Parry/Block, damage) opens the same roll dialog as the sheet and posts the same chat card, for the selected character. Alt+click rolls straight away the system's way. Each kind still follows its own dialog setting above."
+      },
+      "hideRollDetails": {
+        "name": "Players see only the outcome of others' rolls",
+        "hint": "On the roll cards, players without Observer permission on the character who rolled see only Hit / Miss (Success / Failure for skills, attributes and defenses), the target, a critical table's result and the damage taken: no dice, no number rolled against, no margin, no modifiers. Their 3D dice (Dice So Nice) aren't shown either. The GM and the one who rolled see everything."
+      },
+      "showBucket": {
+        "name": "Show \"Include Modifier Bucket\" in roll windows",
+        "hint": "Off: the roll windows don't offer the Modifier Bucket, and rolls made from them never use what is in it (the bucket is left as it is). On: each window has an \"Include Modifier Bucket\" box, unticked to start."
+      }
+    },
+    "errors": {
+      "templateLoad": "Better Rolls: failed to load the combat templates. See console for details.",
+      "attackDialog": "Better Rolls: the attack dialog failed. See console for details.",
+      "rollDamage": "Better Rolls: rolling damage failed. See console for details.",
+      "skillDialog": "Better Rolls: the skill roll dialog failed. See console for details.",
+      "defenseDialog": "Better Rolls: the defense dialog failed. See console for details.",
+      "dialog": "Better Rolls: the roll dialog failed. See console for details."
+    },
+    "damage": {
+      "thrust": "Basic Thrust",
+      "swing": "Basic Swing",
+      "title": "Damage: {name}",
+      "cardTitle": "Damage: {name}",
+      "type": "Damage type",
+      "types": {
+        "cr": "Crushing",
+        "cut": "Cutting",
+        "imp": "Impaling",
+        "pi-": "Small Piercing",
+        "pi": "Piercing",
+        "pi+": "Large Piercing",
+        "pi++": "Huge Piercing",
+        "burn": "Burning",
+        "cor": "Corrosion",
+        "tox": "Toxic",
+        "fat": "Fatigue",
+        "dmg": "Plain damage"
+      }
+    },
+    "crit": {
+      "menuTitle": "Critical Tables",
+      "menuLabel": "Choose Tables",
+      "menuHint": "The RollTables critical hits and misses roll on (B556-557). The module includes no table text: make your own tables (formula 3d6, one result per range) and choose them here. A table in a compendium must be visible to players, or their criticals can't roll on it.",
+      "hitTable": "Critical Hit Table",
+      "headTable": "Critical Head Blow Table (skull, face, eye)",
+      "missTable": "Critical Miss Table",
+      "unarmedTable": "Unarmed Critical Miss Table",
+      "none": "None (no table roll)",
+      "useFallback": "Same as the {table}",
+      "worldTables": "World tables",
+      "save": "Save",
+      "missing": "Better Rolls: the {table} chosen in Critical Tables can't be found."
+    },
+    "otfCard": {
+      "title": "Roll Request",
+      "attribute": "Attribute Roll",
+      "sense": "Sense Roll",
+      "skill": "Skill Roll",
+      "spell": "Spell Roll",
+      "control": "Self-Control Roll",
+      "attack": "Attack",
+      "defense": "Defense Roll",
+      "damage": "Damage",
+      "hint": "Click to roll for your selected character. Alt+click: roll straight away."
+    },
+    "light": {
+      "title": "Darkness",
+      "desc": "for darkness"
+    },
+    "feint": {
+      "label": "Feint",
+      "hint": "The attack is rolled as normal, but players without Observer permission on this character see it as a miss. The GM gets a secret 3d roll to settle the feint.",
+      "cardHint": "A feint: players without Observer permission on this character see it as a miss.",
+      "secretTitle": "Feint: secret roll",
+      "gmOnly": "GM only",
+      "by": "Feint by",
+      "attack": "Attack roll",
+      "attackMade": "made by {margin} ({rolled} vs {target})",
+      "attackFailed": "failed by {margin} ({rolled} vs {target})",
+      "secretHint": "Plain 3d: compare it with the skill that resists the feint."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{{!-- Darkness row of the attack dialog: the illumination at the target's hex. Re-rendered on its own
+     when the target, the tokens or the lights change (unless the player changed it). --}}
+{{#if light}}
+  <section class='acp-dlg-section'>
+    <h4>{{localize 'ACP.light.title'}}</h4>
+    <label class='acp-dlg-option acp-dlg-range'>
+      <input type='checkbox' name='acp-dark' {{#if light.checked}}checked{{/if}}>
+      <span class='acp-dlg-mod {{light.modClass}}' data-acp='dark-mod'>{{light.modText}}</span>
+      <span class='acp-dlg-label'>
+        <input type='number' name='acp-dark-value' value='{{light.penalty}}' min='-10' max='0' step='1'>
+        <i class='fa-solid fa-lightbulb'></i> {{light.label}}{{#if light.note}} <em>({{light.note}})</em>{{/if}}
+      </span>
+    </label>
+  </section>
+{{/if}}
